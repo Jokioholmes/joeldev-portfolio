@@ -4,13 +4,22 @@ Portfolio de Joël AGBAKPEM, développeur web et mobile et UI/UX designer à Lom
 
 ## État du projet
 
-Cadrage terminé, développement pas encore commencé.
+Hero animé terminé ; sections projets à construire.
+
+## Lancer en local
+
+Node.js 22 ou plus récent.
+
+```sh
+npm ci
+npm run dev
+```
 
 ## Stack prévue
 
 - Next.js, TypeScript et Tailwind CSS
 - Canvas pour l'animation du QR code
-- GSAP pour synchroniser les animations au scroll
+- `qrcode` pour calculer le QR côté serveur, polices auto-hébergées
 
 ## Organisation prévue
 
