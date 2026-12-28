@@ -30,7 +30,7 @@ export function QrCanvas({ matrix, track, still }: Props) {
       const box = track.current?.getBoundingClientRect();
       const distance = box ? box.height - window.innerHeight : 0;
       const progress = still || !box || distance <= 0 ? 0 : clamp(-box.top / distance);
-      const t = ease(clamp((progress - 0.05) / 0.75));
+      const t = ease(clamp(progress / 0.75));
 
       const { size, cells } = matrix;
       const quiet = 4; // marge blanche exigée pour une lecture fiable

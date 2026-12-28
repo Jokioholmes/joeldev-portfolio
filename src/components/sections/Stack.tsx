@@ -10,7 +10,7 @@ export function Stack() {
           <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
             {group.tools.map((item) => (
               <li key={item.name} className="tile">
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-7 w-7 fill-current">
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-8 w-8" fill={item.color}>
                   <path d={item.path} />
                 </svg>
                 <span className="font-semibold">{item.name}</span>

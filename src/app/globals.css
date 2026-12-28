@@ -33,8 +33,8 @@ body { background: var(--color-ink); color: var(--color-ivory); font-size: 1.062
 }
 
 @layer components {
-  .tile { display: flex; aspect-ratio: 4 / 3; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; border-radius: 4px; background: var(--color-surface); text-align: center; transition: background-color 200ms, color 200ms; }
-  .tile:hover { background: var(--color-signal); color: var(--color-ink); }
+  .tile { display: flex; aspect-ratio: 4 / 3; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; border-radius: 4px; background: var(--color-surface); text-align: center; border: 1px solid transparent; transition: border-color 200ms; }
+  .tile:hover { border-color: var(--color-signal); }
 }
 
 /* Les tuiles arrivent dispersées puis s’assemblent. Sans support navigateur, elles restent en place. */

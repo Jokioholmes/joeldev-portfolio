@@ -11,7 +11,7 @@ export function Hero({ matrix }: { matrix: QrMatrix }) {
   const still = useReducedMotion();
 
   return (
-    <section ref={track} className={still ? "" : "h-[230svh]"}>
+    <section ref={track} className={still ? "" : "h-[145svh]"}>
       <div className="sticky top-0 mx-auto grid h-svh max-w-7xl grid-rows-[auto_1fr_auto] gap-4 px-6 py-5 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12">
         <header className="flex items-center justify-between lg:col-span-2">
           <p className="font-display text-xl font-bold">Joeldev</p>
