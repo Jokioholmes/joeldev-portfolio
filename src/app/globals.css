@@ -31,3 +31,22 @@ body { background: var(--color-ink); color: var(--color-ivory); font-size: 1.062
   .field { width: 100%; border: 2px solid var(--color-ink); border-radius: 4px; background: var(--color-ivory); padding: 0.75rem; font-weight: 400; }
   #renova :focus-visible { outline-color: var(--color-ink); }
 }
+
+@layer components {
+  .tile { display: flex; aspect-ratio: 1; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; border-radius: 4px; background: var(--color-surface); text-align: center; transition: background-color 200ms, color 200ms; }
+  .tile:hover { background: var(--color-signal); color: var(--color-ink); }
+}
+
+/* Les tuiles arrivent dispersées puis s’assemblent. Sans support navigateur, elles restent en place. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tile { animation: assemble linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .tile:nth-child(3n + 1) { --x: -60px; --r: -25deg; }
+    .tile:nth-child(3n + 2) { --x: 0px; --r: 12deg; }
+    .tile:nth-child(3n) { --x: 60px; --r: 25deg; }
+  }
+}
+
+@keyframes assemble {
+  from { opacity: 0; transform: translate(var(--x), 70px) rotate(var(--r)) scale(0.4); }
+}
