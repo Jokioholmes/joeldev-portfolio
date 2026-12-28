@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/instrument-sans";
+import { Splash } from "@/components/brand/Splash";
 import { contactLinks } from "@/data/contact";
 import { siteUrl } from "@/data/site";
 import "./globals.css";
@@ -30,8 +31,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
       <body className="font-sans">
+        {/* Exécuté avant l’affichage : pas d’éclair pour un visiteur déjà passé. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(sessionStorage.getItem('splash'))document.documentElement.dataset.splash='seen'}catch(e){}" }} />
+        <Splash />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
         <a href="#projets" className="button button-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50">
           Aller aux réalisations

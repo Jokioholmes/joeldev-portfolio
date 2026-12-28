@@ -81,6 +81,8 @@ export function QrCanvas({ matrix, still }: Props) {
 
     // N’importe quel geste lance la transformation ; revenir en haut de page reforme le QR.
     const play = () => {
+      const splash = document.getElementById("splash");
+      if (splash && getComputedStyle(splash).visibility === "visible" && getComputedStyle(splash).display !== "none") return;
       if (still || target === 1) return;
       target = 1;
       schedule();
