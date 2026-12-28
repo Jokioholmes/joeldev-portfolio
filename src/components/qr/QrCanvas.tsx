@@ -1,15 +1,17 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef } from "react";
 import { NAME_COLUMNS, NAME_ROWS, namePoints, type QrMatrix } from "./modules";
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (t: number) => t * t * (3 - 2 * t);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-type Props = { matrix: QrMatrix; track: RefObject<HTMLElement | null>; still: boolean };
+const DURATION = 650; // durée de la transformation, en millisecondes
 
-export function QrCanvas({ matrix, track, still }: Props) {
+type Props = { matrix: QrMatrix; still: boolean };
+
+export function QrCanvas({ matrix, still }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -17,9 +19,16 @@ export function QrCanvas({ matrix, track, still }: Props) {
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
     let frame = 0;
+    let progress = 0;
+    let target = 0; // 0 : QR code, 1 : nom
+    let previous = 0;
 
-    const draw = () => {
+    const draw = (time: number) => {
       frame = 0;
+      const elapsed = previous ? time - previous : 16;
+      previous = time;
+      const step = elapsed / DURATION;
+      progress = target > progress ? Math.min(target, progress + step) : Math.max(target, progress - step);
       const { width, height } = canvas.getBoundingClientRect();
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       if (canvas.width !== Math.round(width * ratio)) canvas.width = Math.round(width * ratio);
@@ -27,10 +36,7 @@ export function QrCanvas({ matrix, track, still }: Props) {
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       context.clearRect(0, 0, width, height);
 
-      const box = track.current?.getBoundingClientRect();
-      const distance = box ? box.height - window.innerHeight : 0;
-      const progress = still || !box || distance <= 0 ? 0 : clamp(-box.top / distance);
-      const t = ease(clamp(progress / 0.75));
+      const t = ease(progress);
 
       const { size, cells } = matrix;
       const quiet = 4; // marge blanche exigée pour une lecture fiable
@@ -63,6 +69,8 @@ export function QrCanvas({ matrix, track, still }: Props) {
         context.fillRect(x, y, dot, dot);
       });
       context.globalAlpha = 1;
+      if (progress !== target) schedule();
+      else previous = 0;
     };
 
     const schedule = () => {
@@ -70,13 +78,35 @@ export function QrCanvas({ matrix, track, still }: Props) {
     };
     const observer = new ResizeObserver(schedule);
     observer.observe(canvas);
-    window.addEventListener("scroll", schedule, { passive: true });
+
+    // N’importe quel geste lance la transformation ; revenir en haut de page reforme le QR.
+    const play = () => {
+      if (still || target === 1) return;
+      target = 1;
+      schedule();
+    };
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y <= 0 && lastY > 0) {
+        target = 0;
+        schedule();
+      } else if (y > lastY) {
+        play();
+      }
+      lastY = y;
+    };
+    const gestures = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    gestures.forEach((name) => window.addEventListener(name, play, { passive: true }));
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
-      window.removeEventListener("scroll", schedule);
+      gestures.forEach((name) => window.removeEventListener(name, play));
+      window.removeEventListener("scroll", onScroll);
     };
-  }, [matrix, track, still]);
+  }, [matrix, still]);
 
   return (
     <canvas
