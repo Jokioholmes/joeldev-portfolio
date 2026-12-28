@@ -3,8 +3,8 @@ import { showcased, upcoming } from "@/data/projects";
 
 export function Projects() {
   return (
-    <section id="projets" className="mx-auto max-w-7xl px-6 py-24">
-      <h2 className="font-display text-4xl font-bold lg:text-6xl">Réalisations</h2>
+    <section id="projets" className="mx-auto max-w-7xl px-6 py-16">
+      <h2 className="font-display text-2xl font-bold lg:text-4xl">Réalisations</h2>
       {showcased.map((project) => (
         <article key={project.name} className="mt-20 grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-start">
           {/* La fiche reste visible pendant que les captures défilent sur grand écran. */}

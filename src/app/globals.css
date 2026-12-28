@@ -33,7 +33,7 @@ body { background: var(--color-ink); color: var(--color-ivory); font-size: 1.062
 }
 
 @layer components {
-  .tile { display: flex; aspect-ratio: 1; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; border-radius: 4px; background: var(--color-surface); text-align: center; transition: background-color 200ms, color 200ms; }
+  .tile { display: flex; aspect-ratio: 4 / 3; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; border-radius: 4px; background: var(--color-surface); text-align: center; transition: background-color 200ms, color 200ms; }
   .tile:hover { background: var(--color-signal); color: var(--color-ink); }
 }
 
@@ -66,7 +66,12 @@ section[id], footer[id] { scroll-margin-top: 5rem; }
     .nav-idle { opacity: 1; visibility: visible; }
   }
 
-  .card { position: sticky; display: flex; min-height: 17rem; flex-direction: column; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; border: 1px solid #ffffff1f; border-radius: 8px; background: var(--color-surface); padding: 2rem; }
+  .card { position: sticky; display: flex; min-height: 11rem; flex-direction: column; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; border: 1px solid #ffffff1f; border-radius: 8px; background: var(--color-surface); padding: 1.5rem; }
   .card:nth-child(even) { background: var(--color-ivory); color: var(--color-ink); }
   .card:nth-child(even) :focus-visible { outline-color: var(--color-ink); }
+}
+
+/* Repère carré sur la frise, en écho aux modules du QR. */
+@layer components {
+  .step::before { content: ""; position: absolute; top: 0.35rem; left: -0.4rem; width: 0.75rem; height: 0.75rem; background: var(--color-signal); }
 }

@@ -27,13 +27,13 @@ const services = [
 
 export function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="mx-auto max-w-7xl px-6 py-24">
-      <h2 id="services-title" className="font-display text-4xl font-bold lg:text-6xl">Ce que je peux construire</h2>
+    <section id="services" aria-labelledby="services-title" className="mx-auto max-w-7xl px-6 py-16">
+      <h2 id="services-title" className="font-display text-2xl font-bold lg:text-4xl">Ce que je peux construire</h2>
       <ul className="mt-12">
         {services.map((service, index) => (
           // Chaque carte se fige un peu plus bas que la précédente et forme une pile.
           <li key={service.title} className="card" style={{ top: `${5 + index * 1.25}rem` }}>
-            <h3 className="font-display text-3xl font-bold lg:text-5xl">{service.title}</h3>
+            <h3 className="font-display text-xl font-bold lg:text-2xl">{service.title}</h3>
             <p className="max-w-xl text-lg">{service.text}</p>
             <a href={service.href} className="font-semibold underline underline-offset-4">{service.proof}</a>
           </li>

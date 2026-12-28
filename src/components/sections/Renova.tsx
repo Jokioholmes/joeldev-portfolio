@@ -22,9 +22,9 @@ export function Renova() {
 
   return (
     <section id="renova" aria-labelledby="renova-title" className="bg-signal text-ink">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-24 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-2">
         <div>
-          <h2 id="renova-title" className="font-display text-5xl font-bold leading-none lg:text-7xl">Construisons ReNova</h2>
+          <h2 id="renova-title" className="font-display text-3xl font-bold leading-tight lg:text-4xl">Construisons ReNova</h2>
           <p className="mt-6 max-w-prose">
             ReNova est un projet de marketplace pour vendre, acheter, échanger et faire réparer des appareils
             électroniques en Afrique francophone. Code, design, réparation, terrain ou autre compétence : tous les

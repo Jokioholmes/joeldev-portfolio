@@ -1,6 +1,7 @@
 import QRCode from "qrcode";
 import { Nav } from "@/components/layout/Nav";
 import { Contact } from "@/components/sections/Contact";
+import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Renova } from "@/components/sections/Renova";
@@ -23,6 +24,7 @@ export default function Home() {
       <Projects />
       <Services />
       <Stack />
+      <Experience />
       <Renova />
       <Contact />
     </main>

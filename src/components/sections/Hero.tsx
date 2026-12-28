@@ -17,11 +17,11 @@ export function Hero({ matrix }: { matrix: QrMatrix }) {
           <p className="font-display text-xl font-bold">Joeldev</p>
           <a className="button button-quiet" href={whatsappUrl}>Contact</a>
         </header>
-        <div className="min-h-0 lg:order-2">
+        <div className="mx-auto min-h-0 w-full max-w-md lg:self-center lg:order-2 lg:aspect-square">
           <QrCanvas matrix={matrix} track={track} still={still} />
         </div>
         <div className="self-center">
-          <h1 className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-bold leading-[0.95] tracking-tight">
+          <h1 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[0.95] tracking-tight">
             Des applis web et mobiles utiles, pensées à Lomé.
           </h1>
           <p className="mt-4 text-muted">Développeur web et mobile, UI/UX designer.</p>
