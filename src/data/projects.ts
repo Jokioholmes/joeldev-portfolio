@@ -43,5 +43,4 @@ export const showcased: Project[] = [
 
 export const upcoming: Project[] = [
   { name: "EcoBudget", status: "En développement", summary: "Une application de budget personnel et familial." },
-  { name: "ReNova", status: "Recherche des collaborateurs", summary: "Une marketplace électronique pour l’Afrique francophone." },
 ];
