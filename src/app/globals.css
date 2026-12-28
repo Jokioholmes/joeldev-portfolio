@@ -50,3 +50,23 @@ body { background: var(--color-ink); color: var(--color-ivory); font-size: 1.062
 @keyframes assemble {
   from { opacity: 0; transform: translate(var(--x), 70px) rotate(var(--r)) scale(0.4); }
 }
+
+section[id], footer[id] { scroll-margin-top: 5rem; }
+
+@layer components {
+  .nav { position: fixed; z-index: 40; left: 50%; bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); translate: -50% 0; max-width: calc(100% - 1rem); overflow-x: auto; border: 1px solid #ffffff1f; border-radius: 999px; background: #151922e6; padding: 0.35rem; backdrop-filter: blur(12px); transition: opacity 200ms, visibility 200ms; }
+  .nav-link { display: flex; min-height: 44px; align-items: center; border-radius: 999px; padding: 0 0.6rem; font-size: 0.8125rem; white-space: nowrap; }
+  .nav-link:hover { color: var(--color-signal); }
+  .nav-link[aria-current] { background: var(--color-signal); color: var(--color-ink); }
+  .nav-link:focus-visible { outline-offset: -3px; }
+  /* Sur téléphone, le menu attend la fin du hero pour ne pas masquer son bouton. */
+  .nav-idle { opacity: 0; visibility: hidden; }
+  @media (min-width: 1024px) {
+    .nav { top: 1.25rem; bottom: auto; }
+    .nav-idle { opacity: 1; visibility: visible; }
+  }
+
+  .card { position: sticky; display: flex; min-height: 17rem; flex-direction: column; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; border: 1px solid #ffffff1f; border-radius: 8px; background: var(--color-surface); padding: 2rem; }
+  .card:nth-child(even) { background: var(--color-ivory); color: var(--color-ink); }
+  .card:nth-child(even) :focus-visible { outline-color: var(--color-ink); }
+}

@@ -10,7 +10,7 @@ export function Contact() {
           mobiles depuis Lomé.
         </p>
       </section>
-      <footer aria-labelledby="contact-title" className="mx-auto max-w-7xl px-6 pb-12">
+      <footer id="contact" aria-labelledby="contact-title" className="mx-auto max-w-7xl px-6 pb-28 lg:pb-12">
         <h2 id="contact-title" className="font-display text-4xl font-bold lg:text-6xl">Parlons de votre projet</h2>
         <ul className="mt-8">
           {contactLinks.map((link) => (

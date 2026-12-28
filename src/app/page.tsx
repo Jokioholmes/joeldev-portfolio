@@ -1,8 +1,10 @@
 import QRCode from "qrcode";
+import { Nav } from "@/components/layout/Nav";
 import { Contact } from "@/components/sections/Contact";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Renova } from "@/components/sections/Renova";
+import { Services } from "@/components/sections/Services";
 import { Stack } from "@/components/sections/Stack";
 import { whatsappUrl } from "@/data/contact";
 
@@ -16,8 +18,10 @@ function buildMatrix() {
 export default function Home() {
   return (
     <main>
+      <Nav />
       <Hero matrix={buildMatrix()} />
       <Projects />
+      <Services />
       <Stack />
       <Renova />
       <Contact />
