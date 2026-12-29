@@ -1,24 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0b0d12;
-  --color-surface: #151922;
-  --color-ivory: #f2f0e9;
-  --color-muted: #9aa0ab;
-  --color-signal: #c6ff3d;
-  --font-display: "Bricolage Grotesque Variable", sans-serif;
-  --font-sans: "Instrument Sans Variable", sans-serif;
+  --color-ink: #141319;
+  --color-surface: #1e1d26;
+  --color-ivory: #f7f4ef;
+  --color-muted: #a5a2b3;
+  --color-signal: #5a45f0;
+  /* Violet éclairci : le violet de marque est trop sombre pour du petit texte sur l’encre. */
+  --color-accent: #a99cff;
+  --font-display: "Sora Variable", sans-serif;
+  --font-sans: "Sora Variable", sans-serif;
 }
 
 html { scroll-behavior: smooth; color-scheme: dark; }
 body { background: var(--color-ink); color: var(--color-ivory); font-size: 1.0625rem; }
-::selection { background: var(--color-signal); color: var(--color-ink); }
-:focus-visible { outline: 3px solid var(--color-signal); outline-offset: 3px; }
+::selection { background: var(--color-signal); color: var(--color-ivory); }
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
 
 @layer components {
   .button { display: inline-flex; min-height: 48px; align-items: center; border-radius: 4px; padding: 0 1.25rem; font-weight: 600; transition: background-color 200ms; }
-  .button-primary { background: var(--color-signal); color: var(--color-ink); }
-  .button-primary:hover { background: var(--color-ivory); }
+  .button-primary { background: var(--color-signal); color: var(--color-ivory); }
+  .button-primary:hover { background: var(--color-ivory); color: var(--color-ink); }
   .button-quiet { border: 1px solid var(--color-muted); }
   .button-quiet:hover { background: var(--color-surface); }
 }
@@ -29,12 +31,12 @@ body { background: var(--color-ink); color: var(--color-ivory); font-size: 1.062
 
 @layer components {
   .field { width: 100%; border: 2px solid var(--color-ink); border-radius: 4px; background: var(--color-ivory); padding: 0.75rem; font-weight: 400; }
-  #renova :focus-visible { outline-color: var(--color-ink); }
+  #renova :focus-visible { outline-color: var(--color-ivory); }
 }
 
 @layer components {
   .tile { display: flex; aspect-ratio: 4 / 3; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; border-radius: 4px; background: var(--color-surface); text-align: center; border: 1px solid transparent; transition: border-color 200ms; }
-  .tile:hover { border-color: var(--color-signal); }
+  .tile:hover { border-color: var(--color-accent); }
 }
 
 /* Les tuiles arrivent dispersées puis s’assemblent. Sans support navigateur, elles restent en place. */
@@ -54,10 +56,10 @@ body { background: var(--color-ink); color: var(--color-ivory); font-size: 1.062
 section[id], footer[id] { scroll-margin-top: 5rem; }
 
 @layer components {
-  .nav { position: fixed; z-index: 40; left: 50%; bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); translate: -50% 0; max-width: calc(100% - 1rem); overflow-x: auto; border: 1px solid #ffffff1f; border-radius: 999px; background: #151922e6; padding: 0.35rem; backdrop-filter: blur(12px); transition: opacity 200ms, visibility 200ms; }
+  .nav { position: fixed; z-index: 40; left: 50%; bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); translate: -50% 0; max-width: calc(100% - 1rem); overflow-x: auto; border: 1px solid #ffffff1f; border-radius: 999px; background: #1e1d26e6; padding: 0.35rem; backdrop-filter: blur(12px); transition: opacity 200ms, visibility 200ms; }
   .nav-link { display: flex; min-height: 44px; align-items: center; border-radius: 999px; padding: 0 0.6rem; font-size: 0.8125rem; white-space: nowrap; }
-  .nav-link:hover { color: var(--color-signal); }
-  .nav-link[aria-current] { background: var(--color-signal); color: var(--color-ink); }
+  .nav-link:hover { color: var(--color-accent); }
+  .nav-link[aria-current] { background: var(--color-signal); color: var(--color-ivory); }
   .nav-link:focus-visible { outline-offset: -3px; }
   /* Sur téléphone, le menu attend la fin du hero pour ne pas masquer son bouton. */
   .nav-idle { opacity: 0; visibility: hidden; }
@@ -77,11 +79,15 @@ section[id], footer[id] { scroll-margin-top: 5rem; }
 }
 
 /* Écran d’accueil : il se retire seul, même si le script ne se charge pas. */
-.splash { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--color-ink); animation: splash-out 300ms 1.6s forwards; }
+.splash { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--color-signal); animation: splash-out 300ms 1.6s forwards; }
 .splash[hidden], html[data-splash="seen"] .splash { display: none; }
 @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  .splash rect { animation: module-in 300ms both; transform-box: fill-box; transform-origin: center; }
+  .splash .arch { animation: arch-in 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .splash .eye { animation: eye-in 250ms 400ms both; transform-box: fill-box; transform-origin: center; }
+  .splash .eye-round { animation: eye-in 250ms 400ms both, blink 300ms 900ms; }
 }
-@keyframes module-in { from { opacity: 0; transform: scale(0); } }
+@keyframes arch-in { from { opacity: 0; transform: translateY(40px); } }
+@keyframes eye-in { from { opacity: 0; transform: scale(0); } }
+@keyframes blink { 50% { transform: scaleY(0.1); } }

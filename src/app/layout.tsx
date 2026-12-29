@@ -1,6 +1,5 @@
-import type { Metadata } from "next";
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/instrument-sans";
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/sora";
 import { Splash } from "@/components/brand/Splash";
 import { contactLinks } from "@/data/contact";
 import { siteUrl } from "@/data/site";
@@ -21,7 +20,10 @@ const person = {
   sameAs: contactLinks.filter((link) => ["GitHub", "LinkedIn"].includes(link.label)).map((link) => link.href),
 };
 
+export const viewport: Viewport = { themeColor: "#5A45F0" };
+
 export const metadata: Metadata = {
+  manifest: "/site.webmanifest",
   alternates: { canonical: "/" },
   metadataBase: new URL(siteUrl),
   title,

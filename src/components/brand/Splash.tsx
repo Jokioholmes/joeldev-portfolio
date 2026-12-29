@@ -21,9 +21,9 @@ export function Splash() {
 
   return (
     <div ref={ref} id="splash" className="splash">
-      <Logo className="h-24" />
+      <Logo className="h-28" />
       <p className="mt-6 font-display text-2xl font-bold">Joël AGBAKPEM</p>
-      <p className="text-muted">Joeldev</p>
+      <p className="mt-1 px-6 text-center text-sm">Développeur web et mobile · UI/UX designer</p>
     </div>
   );
 }

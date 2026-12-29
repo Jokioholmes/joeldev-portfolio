@@ -1,6 +1,6 @@
 "use client";
 
-import { Logo } from "@/components/brand/Logo";
+import Image from "next/image";
 import { QrCanvas } from "@/components/qr/QrCanvas";
 import type { QrMatrix } from "@/components/qr/modules";
 import { whatsappUrl } from "@/data/contact";
@@ -13,10 +13,7 @@ export function Hero({ matrix }: { matrix: QrMatrix }) {
     <section className={still ? "" : "h-[130svh]"}>
       <div className="sticky top-0 mx-auto grid h-svh max-w-7xl grid-rows-[auto_1fr_auto] gap-4 px-6 py-5 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12">
         <header className="flex items-center justify-between lg:col-span-2">
-          <p className="flex items-center gap-2 font-display text-xl font-bold">
-            <Logo className="h-7" />
-            Joeldev
-          </p>
+          <Image src="/brand/joeldev-horizontal-blanc.svg" width={130} height={36} alt="Joeldev" unoptimized priority />
           <a className="button button-quiet" href={whatsappUrl}>Contact</a>
         </header>
         <div className="mx-auto min-h-0 w-full max-w-md lg:self-center lg:order-2 lg:aspect-square">

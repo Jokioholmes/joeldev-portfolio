@@ -46,7 +46,7 @@ export function QrCanvas({ matrix, still }: Props) {
       const top = Math.round((height - side) / 2);
 
       context.globalAlpha = 1 - clamp(t * 3);
-      context.fillStyle = "#F2F0E9";
+      context.fillStyle = "#F7F4EF";
       context.fillRect(left, top, side, side);
       context.globalAlpha = 1;
 
@@ -65,7 +65,7 @@ export function QrCanvas({ matrix, still }: Props) {
         const y = mix(fromY, nameTop + ny * nameCell, t) + Math.sin(angle) * burst;
         const dot = mix(cell, nameCell * 0.86, t);
         context.globalAlpha = extra ? 1 - t : 1;
-        context.fillStyle = t < 0.12 ? "#0B0D12" : "#C6FF3D";
+        context.fillStyle = t < 0.12 ? "#141319" : "#A99CFF";
         context.fillRect(x, y, dot, dot);
       });
       context.globalAlpha = 1;

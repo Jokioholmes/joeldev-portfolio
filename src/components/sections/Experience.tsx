@@ -7,7 +7,7 @@ export function Experience() {
       <ol className="mt-8 border-l border-muted/30">
         {experience.map((step) => (
           <li key={step.role} className="step relative pb-8 pl-6">
-            <p className="text-sm text-signal">{step.period}</p>
+            <p className="text-sm text-accent">{step.period}</p>
             <h3 className="mt-1 font-display text-xl font-bold">{step.role}</h3>
             <p className="text-muted">{step.place}</p>
             <p className="mt-2 max-w-2xl">{step.text}</p>

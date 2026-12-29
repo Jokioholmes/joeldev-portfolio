@@ -24,7 +24,7 @@ export function Contact() {
         <ul className="mt-8">
           {contactLinks.map((link) => (
             <li key={link.label} className="border-t border-muted/30">
-              <a href={link.href} className="flex flex-wrap justify-between gap-2 py-5 hover:text-signal">
+              <a href={link.href} className="flex flex-wrap justify-between gap-2 py-5 hover:text-accent">
                 <span className="font-display text-2xl font-bold">{link.label}</span>
                 <span className="break-all">{link.value}</span>
               </a>
